@@ -1,4 +1,4 @@
-import { InertiaLinkProps } from '@inertiajs/vue3';
+import { InertiaLinkProps } from "@inertiajs/vue3";
 
 export interface Auth {
     user: User;
@@ -11,7 +11,7 @@ export interface BreadcrumbItem {
 
 export interface NavItem {
     title: string;
-    href: NonNullable<InertiaLinkProps['href']>;
+    href: NonNullable<InertiaLinkProps["href"]>;
     icon?: string;
     isActive?: boolean;
 }
@@ -29,6 +29,7 @@ export interface User {
     id: number;
     name: string;
     email: string;
+    roleName: string;
     avatar?: string;
     email_verified_at: string | null;
     created_at: string;
@@ -36,3 +37,16 @@ export interface User {
 }
 
 export type BreadcrumbItemType = BreadcrumbItem;
+
+export interface PaginatedResponse<T> {
+    data: T;
+    meta: {
+        current_page: number;
+        from: number;
+        last_page: number;
+        path: string;
+        per_page: number;
+        to: number;
+        total: number;
+    };
+}

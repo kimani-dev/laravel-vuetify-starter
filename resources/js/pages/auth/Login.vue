@@ -45,7 +45,6 @@ defineProps<{
                 autocomplete="email"
                 :error-messages="errors.email"
                 persistent-placeholder
-                value="admin@test.com"
             />
 
             <div

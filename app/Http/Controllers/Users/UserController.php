@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Users;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\UserResource;
 use App\Models\User;
 use Illuminate\Http\Request;
 
@@ -14,7 +15,7 @@ class UserController extends Controller
     public function index()
     {
         return inertia('users/Index', [
-            'users' => User::all(),
+            'users' => UserResource::collection(User::ordered()->paginate(10)),
         ]);
     }
 
