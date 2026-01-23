@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useSidebar } from "@/composables/useSidebar";
 import { computed, type HTMLAttributes } from "vue";
+import { useDisplay } from "vuetify";
 interface SidebarProps {
     side?: "left" | "right";
     variant?: "sidebar" | "floating" | "inset";
@@ -15,18 +16,28 @@ const props = withDefaults(defineProps<SidebarProps>(), {
 });
 
 const { open } = useSidebar();
-const drawerValue = computed(() => {
-    // when rail return true always
-    if (props.collapsible === "icon") return true;
-    return open.value;
+const { mobile } = useDisplay();
+
+const drawerValue = computed({
+    get() {
+        // when mobile return plain open
+        if (mobile.value) return open.value;
+
+        // when rail return true always
+        if (props.collapsible === "icon") return true;
+        return open.value;
+    },
+    set(newValue) {
+        open.value = newValue;
+    },
 });
 </script>
 
 <template>
     <v-navigation-drawer
-        :model-value="drawerValue"
+        v-model="drawerValue"
         color="background"
-        :rail="collapsible === 'icon' && !open"
+        :rail="collapsible === 'icon' && !open && !mobile"
         :location="side"
         :floating="variant === 'floating'"
     >
