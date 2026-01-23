@@ -6,7 +6,7 @@ import AppLogoIcon from "@/components/AppLogoIcon.vue";
     <v-list-item>
         <template #prepend>
             <v-theme-provider
-                theme="dark"
+                :theme="$vuetify.theme.current.dark ? 'light' : 'dark'"
                 with-background
                 class="pa-1 mr-2 rounded-lg"
             >

@@ -14,7 +14,7 @@ export default createVuetify({
         sets: { mdi },
     },
     theme: {
-        defaultTheme: "light",
+        defaultTheme: localStorage.getItem("appearance") ?? "system",
         themes: {
             light: {
                 colors: {
