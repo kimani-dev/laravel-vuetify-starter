@@ -34,7 +34,7 @@ function closeDialog() {
             :prepend-icon="icon"
             :prepend-avatar="avatar"
             class="mx-auto rounded-lg"
-            :width="width ? width : display.mobile.value ? '100%' : '50%'"
+            :width="width ? display.mobile.value ? '100%' : (width || '50%'): '100%'"
         >
             <template #append>
                 <slot name="append">

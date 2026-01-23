@@ -13,8 +13,6 @@ withDefaults(defineProps<Props>(), {
 
 <template>
     <AppLayout :breadcrumbs="breadcrumbs">
-        <v-layout class="h-100 w-100">
-            <slot />
-        </v-layout>
+        <slot />
     </AppLayout>
 </template>

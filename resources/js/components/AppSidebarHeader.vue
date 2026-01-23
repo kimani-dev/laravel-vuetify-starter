@@ -12,18 +12,14 @@ withDefaults(
     },
 );
 
-const { toggleSidebar, open } = useSidebar();
+const { toggleSidebar } = useSidebar();
 </script>
 
 <template>
     <v-app-bar flat color="transparent">
         <template #prepend>
             <v-icon
-                :icon="
-                    open
-                        ? 'mdi-chevron-left-box-outline'
-                        : 'mdi-chevron-right-box-outline'
-                "
+                icon="mdi-dock-left"
                 title="Toggle Sidebar"
                 size="small"
                 class="mx-2"

@@ -1,14 +1,11 @@
 <script setup lang="ts">
-import { Link } from "@inertiajs/vue3";
+import { InertiaLinkProps, Link } from "@inertiajs/vue3";
 
-defineProps<{
-    href?: string;
-    prefetch?: boolean;
-}>();
+const props = defineProps<InertiaLinkProps>();
 </script>
 
 <template>
-    <Link :href class="text-decoration-none text-surface-variant" :prefetch>
+    <Link v-bind="props" class="text-decoration-none text-surface-variant">
         <slot />
     </Link>
 </template>
