@@ -17,12 +17,12 @@ const breadcrumbs: BreadcrumbItem[] = [
     <Head title="Dashboard" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
-        <div class="w-100 pa-2 d-flex flex-column ga-3">
-            <div class="d-flex ga-2 h-25">
+        <div class="h-100 w-100 pa-2 d-flex flex-column ga-3">
+            <div class="d-flex flex-column flex-md-row ga-2 h-25">
                 <div
                     v-for="n in 3"
                     :key="n"
-                    class="rounded-lg border-sm w-100"
+                    class="rounded-lg border-sm w-100 h-100 h-md-auto"
                 >
                     <PlaceholderPattern />
                 </div>

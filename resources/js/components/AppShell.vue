@@ -7,7 +7,7 @@ defineProps<Props>();
 </script>
 
 <template>
-    <v-app class="w-100 h-screen">
+    <v-app class="w-100 h-100">
         <slot />
     </v-app>
 </template>

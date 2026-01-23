@@ -46,11 +46,10 @@ const code = ref<string>("");
     >
         <Head title="Two-Factor Authentication" />
 
-        <div class="space-y-6">
+        <div>
             <template v-if="!showRecoveryInput">
                 <Form
                     v-bind="store.form()"
-                    class="ga-2"
                     reset-on-error
                     @error="code = ''"
                     #default="{ errors, processing, clearErrors }"

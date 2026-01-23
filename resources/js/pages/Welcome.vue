@@ -58,7 +58,7 @@ withDefaults(
 
         <v-main>
             <responsive>
-                <v-card variant="outlined" border="thin" class="w-75 mx-auto">
+                <v-card variant="outlined" border="thin" class="w-md-75 w-100 mx-2 mx-md-auto">
                     <v-row>
                         <v-col cols="12" md="6">
                             <v-card flat>

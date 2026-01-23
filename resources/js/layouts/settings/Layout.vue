@@ -37,7 +37,7 @@ const activeTabTitle = computed(() => {
 </script>
 
 <template>
-    <div class="px-4 py-6 w-75 w-xl-50">
+    <div class="px-4 py-6 w-100 w-md-75 w-xl-50">
         <Heading
             title="Settings"
             description="Manage your profile and account settings"

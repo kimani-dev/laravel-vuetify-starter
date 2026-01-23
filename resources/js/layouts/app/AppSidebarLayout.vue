@@ -21,7 +21,10 @@ withDefaults(defineProps<Props>(), {
         <AppContent variant="sidebar">
             <AppSidebarHeader :breadcrumbs="breadcrumbs" />
             <v-divider />
-            <slot />
+
+            <div class="h-100">
+                <slot />
+            </div>
         </AppContent>
     </AppShell>
 </template>
