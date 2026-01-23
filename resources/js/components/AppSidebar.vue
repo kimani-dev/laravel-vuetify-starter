@@ -22,7 +22,7 @@ const mainNavItems: NavItem[] = [
 const footerNavItems: NavItem[] = [
     {
         title: "Github Repo",
-        href: "https://github.com/laravel/vue-starter-kit",
+        href: "https://github.com/kimani-dev/laravel-vuetify-starter.git",
         icon: "mdi-folder-outline",
     },
     {
@@ -61,18 +61,15 @@ const footerNavItems: NavItem[] = [
 
         <template #append>
             <v-list nav class="pb-4">
-                <base-link
+                <v-list-item
                     v-for="{ title, icon, href } in footerNavItems"
                     :key="title"
-                    :href
-                >
-                    <v-list-item
-                        :title
-                        :prepend-icon="icon"
-                        density="compact"
-                        link
-                    />
-                </base-link>
+                    :href="href as string"
+                    target="_blank"
+                    :title
+                    :prepend-icon="icon"
+                    density="compact"
+                />
                 <NavUser />
             </v-list>
         </template>
