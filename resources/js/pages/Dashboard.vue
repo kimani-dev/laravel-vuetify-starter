@@ -17,7 +17,7 @@ const breadcrumbs: BreadcrumbItem[] = [
     <Head title="Dashboard" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
-        <div class="h-100 w-100 pa-2 d-flex flex-column ga-3">
+        <div class="h-100 w-100 d-flex flex-column ga-3">
             <div class="d-flex flex-column flex-md-row ga-2 h-25">
                 <div
                     v-for="n in 3"
