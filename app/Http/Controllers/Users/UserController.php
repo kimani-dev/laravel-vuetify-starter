@@ -12,10 +12,33 @@ class UserController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
+        $users = User::query()
+            ->when($request->search, function ($query, $search) {
+                $query->where(function ($q) use ($search) {
+                    $q->where('name', 'like', "%{$search}%")
+                        ->orWhere('email', 'like', "%{$search}%");
+                });
+            })
+            ->when($request->role, function ($query, $role) {
+                $query->whereHas('roles', function ($q) use ($role) {
+                    $q->where('name', $role);
+                });
+            })
+            ->ordered()
+            ->paginate(10)
+            ->withQueryString();
+
         return inertia('users/Index', [
-            'users' => UserResource::collection(User::ordered()->paginate(10)),
+            'users' => UserResource::collection($users),
+            'filters' => $request->only(['search', 'role']),
+            'filterOptions' => [
+                'role' => [
+                    ['text' => 'Admin', 'value' => 'admin'],
+                    ['text' => 'User', 'value' => 'user'],
+                ]
+            ]
         ]);
     }
 

@@ -23,6 +23,7 @@ export type AppPageProps<
     quote: { message: string; author: string };
     auth: Auth;
     sidebarOpen: boolean;
+    filterOptions?: Record<string, { text: string; value: string }[]>;
 };
 
 export interface User {

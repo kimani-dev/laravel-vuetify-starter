@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ServerTable from "@/components/ServerTable.vue";
 import AppLayout from "@/layouts/AppLayout.vue";
 import { index } from "@/routes/users";
 import { BreadcrumbItem, PaginatedResponse, User } from "@/types";
@@ -22,8 +23,8 @@ const headers = [
 
 <template>
     <AppLayout :breadcrumbs>
-        <v-data-table :headers :items="users.data" class="ma-2 elevation-1">
-            <template #item.roleName="{ value: roleName }">
+        <ServerTable :headers :data="users">
+            <template #[`item.roleName`]="{ value: roleName }">
                 <v-chip
                     :text="roleName"
                     class="text-capitalize"
@@ -31,6 +32,6 @@ const headers = [
                     rounded="lg"
                 />
             </template>
-        </v-data-table>
+        </ServerTable>
     </AppLayout>
 </template>
