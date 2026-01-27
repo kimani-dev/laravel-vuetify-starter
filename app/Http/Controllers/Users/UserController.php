@@ -27,7 +27,7 @@ class UserController extends Controller
                 });
             })
             ->ordered()
-            ->paginate(10)
+            ->paginate()
             ->withQueryString();
 
         return inertia('users/Index', [
