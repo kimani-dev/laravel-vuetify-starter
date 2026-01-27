@@ -1,21 +1,8 @@
 <script setup lang="ts">
-import { PaginatedResponse } from "@/types";
+import { ServerTableProps } from "@/types";
 import { router } from "@inertiajs/vue3";
 import { ref, watch } from "vue";
 import ServerTableFilters from "./ServerTableFilters.vue";
-
-interface TableHeader {
-    title: string;
-    value: string;
-    sortable?: boolean;
-    width?: string;
-}
-interface ServerTableProps {
-    data: PaginatedResponse<any[]>;
-    headers: TableHeader[];
-    containerClass?: string;
-    tableClass?: string;
-}
 
 const props = defineProps<ServerTableProps>();
 
@@ -33,7 +20,7 @@ function fetchData(opts?: { page: number; itemsPerPage: number }) {
         {
             search: search.value,
             page: opts?.page ?? 1,
-            limit: opts?.itemsPerPage ?? 10,
+            perPage: opts?.itemsPerPage ?? 10,
             ...filters.value,
         },
         {
@@ -65,6 +52,7 @@ watch(filters, () => fetchData(), { deep: true });
             }"
             :class="`border-thin rounded-lg mt-5 ${tableClass}`"
             :loading="isFetchingData"
+            :items-per-page-options="[5, 10, 50, 100]"
             @update:options="fetchData"
         >
             <template
@@ -78,7 +66,9 @@ watch(filters, () => fetchData(), { deep: true });
                     :value="value"
                 >
                     <!-- default value if item is not used -->
-                    {{ item[header.value] }}
+                    <div :class="header.cellClassName">
+                        {{ item[header.value] }}
+                    </div>
                 </slot>
             </template>
         </v-data-table-server>

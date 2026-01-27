@@ -2,7 +2,7 @@
 import ServerTable from "@/components/ServerTable.vue";
 import AppLayout from "@/layouts/AppLayout.vue";
 import { index } from "@/routes/users";
-import { BreadcrumbItem, PaginatedResponse, User } from "@/types";
+import { BreadcrumbItem, PaginatedResponse, TableHeader, User } from "@/types";
 defineProps<{
     users: PaginatedResponse<User[]>;
 }>();
@@ -14,7 +14,7 @@ const breadcrumbs: BreadcrumbItem[] = [
     },
 ];
 
-const headers = [
+const headers: TableHeader[] = [
     { title: "Name", value: "name" },
     { title: "Role", value: "roleName" },
     { title: "Email", value: "email" },

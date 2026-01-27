@@ -39,8 +39,10 @@ export interface User {
 
 export type BreadcrumbItemType = BreadcrumbItem;
 
-export interface PaginatedResponse<T> {
+export interface ResponseData<T> {
     data: T;
+}
+export interface PaginatedResponse<T> extends ResponseData<T> {
     meta: {
         current_page: number;
         from: number;
@@ -50,4 +52,18 @@ export interface PaginatedResponse<T> {
         to: number;
         total: number;
     };
+}
+
+export interface TableHeader {
+    title: string;
+    value: string;
+    sortable?: boolean;
+    width?: string;
+    cellClassName?: string;
+}
+export interface ServerTableProps {
+    data: PaginatedResponse<any[]>;
+    headers: TableHeader[];
+    containerClass?: string;
+    tableClass?: string;
 }
