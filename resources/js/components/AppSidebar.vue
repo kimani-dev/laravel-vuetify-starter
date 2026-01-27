@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import NavUser from "@/components/NavUser.vue";
 import { dashboard } from "@/routes";
-import { index } from "@/routes/users";
+import { index as rolesIndex } from "@/routes/roles";
+import { index as usersIndex } from "@/routes/users";
 import { type NavItem } from "@/types";
 import AppLogo from "./AppLogo.vue";
 import Sidebar from "./Sidebar.vue";
@@ -14,8 +15,13 @@ const mainNavItems: NavItem[] = [
     },
     {
         title: "Users",
-        href: index(),
+        href: usersIndex(),
         icon: "mdi-account-group-outline",
+    },
+    {
+        title: "Roles",
+        href: rolesIndex(),
+        icon: "mdi-shield-account-outline",
     },
 ];
 
