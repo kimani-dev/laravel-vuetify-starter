@@ -78,7 +78,7 @@ function resetAllFilters() {
         <v-spacer />
 
         <div class="d-flex align-center ga-3">
-            <v-menu>
+            <v-menu v-if="Object.keys(filterValues).length">
                 <template #activator="{ props }">
                     <v-badge
                         :model-value="activeFilterKeys.length > 0"
