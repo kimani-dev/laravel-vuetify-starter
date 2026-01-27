@@ -28,17 +28,25 @@ function closeDialog() {
 
 <template>
     <v-dialog v-model="showDialog" scrollable>
+        <template #activator="{ props: dialogProps }">
+            <slot name="activator" :props="dialogProps" />
+        </template>
+
         <v-card
             :title
             :subtitle
             :prepend-icon="icon"
             :prepend-avatar="avatar"
             class="mx-auto rounded-lg"
-            :width="width ? display.mobile.value ? '100%' : (width || '50%'): '100%'"
+            :width="display.mobile.value ? '100%' : width ? width : '50%'"
         >
             <template #append>
                 <slot name="append">
-                    <v-icon icon="mdi-close" size="small" @click="closeDialog" />
+                    <v-icon
+                        icon="mdi-close"
+                        size="small"
+                        @click="closeDialog"
+                    />
                 </slot>
             </template>
             <template #text>
